@@ -44,9 +44,9 @@
   }
 
   register({
-    id: 'deci', name: 'Digital Egypt Cubs', mark: 'DECI', title: 'Learning outcomes', industry: 'Education',
+    id: 'deci', name: 'Youth Learning & Performance Analytics Dashboard', mark: 'YLA', title: 'Learning Outcomes', industry: 'Education',
     question: 'How do study time and completion vary across training centers?',
-    story: 'I built a dashboard for Digital Egypt Cubs to compare admissions, study time and learning outcomes across training centers. In this demo, each month follows a fictional intake through its final assessment. Select a center to see how many students started, finished and passed.',
+    story: 'I built an education analytics dashboard to compare admissions, self-study time and learning outcomes across training centers. This portfolio demo uses simulated cohort data. Select a center to see how many students enrolled, completed and passed.',
     rows: classes,
     dimensions: {year: 'Intake year', month: 'Intake month', center: 'Training center', track: 'Learning track', band: 'Weekly class average'},
     order: {center: centers, track: tracks, band: bands},
