@@ -9,7 +9,9 @@ const adidasCard = {
   pages:Array(8), mark:'AD'
 };
 const portfolioItems = projectOrder.map(id=>id==='adidas'?adidasCard:reports.get(id));
-const projectLink = id => id==='adidas'?'adidas/index.html#dashboard':'#'+id;
+// Public URLs and downloaded filenames can change independently of stored files.
+const projectSlug = id => id==='deci'?'youth-learning':id;
+const projectLink = id => id==='adidas'?'adidas/index.html#dashboard':'#'+projectSlug(id);
 const groupLabel = id => Object.keys(projectSets).find(k=>projectSets[k].includes(id));
 let selectedGroup = 'All projects';
 
@@ -120,7 +122,7 @@ function reportShell(report) {
   $('portfolio').innerHTML=`
   <div class="shell">
     <aside class="rail">
-      <a class="brandmark" href="#${report.id}" aria-label="${escapeHtml(report.name)} dashboard">${identity(report)}</a>
+      <a class="brandmark" href="${projectLink(report.id)}" aria-label="${escapeHtml(/dashboard$/i.test(report.name)?report.name:report.name+' dashboard')}">${identity(report)}</a>
       <div class="report-name">${escapeHtml(report.title)}</div>
       <nav id="reportPages" aria-label="Report pages"></nav>
       <div class="credit"><b>Ebtehal Tamer Elshahhat</b><span>Business intelligence portfolio</span><a href="#projects">All projects</a></div>
@@ -138,7 +140,7 @@ function reportShell(report) {
       <div id="charts"></div>
       <section class="story"><div><h2>${escapeHtml(report.question)}</h2><p>${escapeHtml(report.story)}</p></div>
       <div><h2>Reading this selection</h2><p id="finding" aria-live="polite"></p></div></section>
-      <details id="details"><summary>View figures and download Power BI or CSV files</summary><div class="power-links"><a href="PowerBI/Reports/${report.id}.pbix" download>Power BI report (.pbix)</a><a href="PowerBI/Projects/${report.id}.zip" download>Editable project (.zip)</a><span>Both files include the full simulated dataset.</span></div><div id="figures"></div></details>
+      <details id="details"><summary>View figures and download Power BI or CSV files</summary><div class="power-links"><a href="PowerBI/Reports/${report.id}.pbix" download="${projectSlug(report.id)}.pbix">Power BI report (.pbix)</a><a href="PowerBI/Projects/${report.id}.zip" download="${projectSlug(report.id)}.zip">Editable project (.zip)</a><span>Both files include the full simulated dataset.</span></div><div id="figures"></div></details>
       <footer>All figures and downloads use simulated data created for this portfolio.</footer>
     </main>
   </div>`;

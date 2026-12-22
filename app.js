@@ -11,7 +11,7 @@ const navigationIcons=['grid','donut','line','stack','map','bar','matrix','scena
 
 function buildNav() {
   $('reportPages').innerHTML=activeReport.pages.map((p,i)=>
-    `<a class="sidebarlink" href="#${activeReport.id}/${p.id}" ${p===page?'aria-current="page"':''}>
+    `<a class="sidebarlink" href="${projectLink(activeReport.id)}/${p.id}" ${p===page?'aria-current="page"':''}>
        ${icon(navigationIcons[i] || p.charts[0][0])}<span>${escapeHtml(p.label)}</span></a>`).join('');
   const active=$('reportPages').querySelector('[aria-current]');
   if (window.innerWidth<=760) $('reportPages').scrollLeft=active.offsetLeft-12;
@@ -159,7 +159,7 @@ function exportCsv() {
   const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
   const link=document.createElement('a');
   link.href=url;
-  link.download=activeReport.id+'-'+page.id+'-simulated.csv';
+  link.download=projectSlug(activeReport.id)+'-'+page.id+'-simulated.csv';
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
@@ -180,7 +180,11 @@ function route() {
   if(/^#digilians(?:\/|$)/.test(location.hash)){
     history.replaceState(history.state,'',location.hash.replace(/^#digilians/,'#student-data'));
   }
-  const [id,view]=location.hash.slice(1).split('/');
+  if(/^#deci(?:\/|$)/.test(location.hash)){
+    history.replaceState(history.state,'',location.hash.replace(/^#deci/,projectLink('deci')));
+  }
+  const [slug,view]=location.hash.slice(1).split('/');
+  const id=slug===projectSlug('deci')?'deci':slug;
   if(id==='adidas') {
     location.replace('adidas/index.html#dashboard');
     return;
