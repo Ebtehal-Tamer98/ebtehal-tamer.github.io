@@ -84,9 +84,9 @@ const career = [
   ['Sep – Oct 2023','MeriSKILL','Data Analyst Intern',
    'I used SQL and Python to compare sales across regions, customer segments and products. I built Tableau views and forecasts to show which changes came from order volume and which came from spending per order.',
    [['meriskill','Sales and customers']]],
-  ['Apr – Aug 2023','Digital Egypt Cubs Initiative','Dashboard project',
+  ['Apr – Aug 2023','Youth Learning & Performance Analytics Dashboard','Applied Dashboard Project',
    'I followed the learner journey from admission to course completion. I compared training centers and self-study activity to see where students might need support.',
-   [['deci','Learning outcomes']]],
+   [['deci','Learning Analytics']]],
   ['2021 – 2023','Freelance work','Excel analysis, digital marketing & translation',
    'I organized and reconciled records in Excel and Google Sheets, supported digital marketing campaigns and translated client materials.',
    []]
