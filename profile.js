@@ -102,14 +102,13 @@ const capabilities=[
 
 const training=[
   ['2026',[
-    ['Business Intelligence & Data Analyst (BIDA)','Corporate Finance Institute','Feb']
+    ['Business Intelligence & Data Analyst (BIDA)','Corporate Finance Institute','Completed Dec 2026']
   ]],
   ['2025',[
     ['Data Analyst Associate','DataCamp','Jun'],
     ['Machine Learning Specialization','DeepLearning.AI'],
     ['Data Analysis with Python','IBM'],
-    ['Python for Data Science','IBM'],
-    ['Power BI for Beginners','']
+    ['Python for Data Science','IBM']
   ]],
   ['2024',[
     ['Data Literacy','DataCamp','Nov'],
@@ -171,6 +170,7 @@ function intro(){
             <p class="bio">I’m a data analyst based in Cairo. I build dashboards that help factory teams trace production delays, retailers understand demand, and educators see where students need support.</p>
             <div class="intro-actions">
               <a class="profile-cta" href="#projects">Explore dashboards ${profileArrow()}</a>
+              <a class="profile-cta cv-download" href="./Ebtehal_Tamer_Elshahhat_CV.pdf" download>Download CV (PDF) <svg class="profile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
               <a class="profile-text-link" href="#experience">My experience ${profileArrow('down')}</a>
             </div>
           </div>
