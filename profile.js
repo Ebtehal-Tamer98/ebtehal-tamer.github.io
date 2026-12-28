@@ -170,7 +170,7 @@ function intro(){
             <p class="bio">I’m a data analyst based in Cairo. I build dashboards that help factory teams trace production delays, retailers understand demand, and educators see where students need support.</p>
             <div class="intro-actions">
               <a class="profile-cta" href="#projects">Explore dashboards ${profileArrow()}</a>
-              <a class="profile-cta cv-download" href="./Ebtehal_Tamer_Elshahhat_CV.pdf?v=33de114d" download="Ebtehal_Tamer_Elshahhat.pdf">Download CV (PDF) <svg class="profile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
+              <a class="profile-cta cv-download" href="./Ebtehal_Tamer_Elshahhat_CV.pdf?v=9ce1ecd5" download="Ebtehal_Tamer_Elshahhat.pdf">Download CV (PDF) <svg class="profile-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
               <a class="profile-text-link" href="#experience">My experience ${profileArrow('down')}</a>
             </div>
           </div>
@@ -228,7 +228,7 @@ function intro(){
               <p>Ebtehal Tamer Elshahhat · Cairo, Egypt</p>
             </div>
             <div class="contact-list">
-              <a href="./Ebtehal_Tamer_Elshahhat_CV.pdf?v=33de114d" target="_blank" rel="noopener">Open CV (PDF) ${profileArrow("diagonal")}</a>
+              <a href="./Ebtehal_Tamer_Elshahhat_CV.pdf?v=9ce1ecd5" target="_blank" rel="noopener">Open CV (PDF) ${profileArrow("diagonal")}</a>
               <a href="mailto:ebtehaltem@gmail.com">ebtehaltem@gmail.com ${profileArrow('diagonal')}</a>
               <a href="tel:+201028800600">+20 102 880 0600 ${profileArrow('diagonal')}</a>
               <a href="https://www.linkedin.com/in/ebtehal-tamer-elshahhat-6a4766140/" rel="noopener noreferrer" target="_blank">LinkedIn ${profileArrow('diagonal')}</a>
