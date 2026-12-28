@@ -20,21 +20,6 @@ function toggleProfileMenu(open){
   document.querySelector('.profile-menu')?.setAttribute('aria-expanded',String(open));
 }
 document.addEventListener('click',event=>{
-  const download=event.target.closest('.cv-download');
-  if(download && !document.getElementById('cv-help')){
-    const help=document.createElement('p');
-    help.id='cv-help';
-    help.setAttribute('role','status');
-    help.style.marginTop='12px';
-    const link=document.createElement('a');
-    link.href=download.href;
-    link.target='_blank';
-    link.rel='noopener';
-    link.style.textDecoration='underline';
-    link.textContent='Open the PDF';
-    download.closest('.intro-actions').after(help);
-    help.append('Download didn’t start? ',link,' and use Save or Share.');
-  }
   const menu=event.target.closest('.profile-menu');
   if(menu) toggleProfileMenu(menu.getAttribute('aria-expanded')!=='true');
   else if(document.querySelector('.profile-menu[aria-expanded="true"]'))toggleProfileMenu(false);
@@ -167,6 +152,25 @@ function credentials(){
   </details>`).join('');
 }
 
+// Prepare a binary download before the tap so the native link retains user activation.
+let cvBinary;
+async function prepareCVDownload(link){
+  if(!link || !window.URL?.createObjectURL) return;
+  try{
+    cvBinary ??= fetch(link.href, {credentials:'omit'}).then(async response=>{
+      if(!response.ok) throw new Error('CV unavailable');
+      const data=await response.arrayBuffer();
+      if(data.byteLength<5 || new TextDecoder().decode(data.slice(0,5))!=='%PDF-')
+        throw new Error('Invalid CV');
+      return URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));
+    });
+    const url=await cvBinary;
+    if(link.isConnected) link.href=url;
+  }catch{
+    // Retain the original same-origin PDF download when preloading is unavailable.
+    cvBinary=undefined;
+  }
+}
 function intro(){
   document.title='Ebtehal Tamer Elshahhat | Data & Business Intelligence Analyst';
   document.body.className='profile';
@@ -253,6 +257,7 @@ function intro(){
         </div>
       </section>
     </main>`;
+  prepareCVDownload(document.querySelector(".cv-download"));
 }
 
 function showProfileSection(id){
